@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141428 0%, #1a1a3e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+
+        #app {
+            text-align: center;
+        }
+
+        /* Menu Screen */
+        #menu {
+            padding: 40px;
+        }
+
+        #menu h1 {
+            font-size: 60px;
+            color: cyan;
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px cyan;
+        }
+
+        .menu-button {
+            display: block;
+            width: 240px;
+            margin: 15px auto;
+            padding: 15px 30px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            background: #464678;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .menu-button:hover {
+            background: #6464a0;
+        }
+
+        /* Level Select */
+        #levelSelect {
+            padding: 20px;
+            max-width: 600px;
+        }
+
+        #levelSelect h2 {
+            font-size: 36px;
+            color: cyan;
+            margin-bottom: 20px;
+        }
+
+        #levelGrid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 2px;
+            max-height: 500px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #1a1a3e;
+        }
+
+        .level-button {
+            width: 52px;
+            height: 52px;
+            font-size: 10px;
+            font-weight: bold;
+            color: white;
+            border: 1px solid #333;
+            cursor: pointer;
+            transition: filter 0.2s;
+        }
+
+        .level-button:hover {
+            filter: brightness(1.3);
+        }
+
+        .level-button.completed {
+            background: #1e64c8 !important;
+        }
+
+        .level-button.easy { background: #329632; }
+        .level-button.medium { background: #969632; }
+        .level-button.hard { background: #c86432; }
+        .level-button.extreme { background: #c83232; }
+
+        #backButton {
+            padding: 10px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: #464678;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #backButton:hover {
+            background: #6464a0;
+        }
+
+        /* Game Screen */
+        #game {
+            position: relative;
+            display: inline-block;
+        }
+
+        #gameCanvas {
+            border: 2px solid #666;
+            background: black;
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Scrollbar styling */
+        #levelGrid::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        #levelGrid::-webkit-scrollbar-track {
+            background: #1a1a3e;
+        }
+
+        #levelGrid::-webkit-scrollbar-thumb {
+            background: #464678;
+            border-radius: 5px;
+        }
+
+        #levelGrid::-webkit-scrollbar-thumb:hover {
+            background: #6464a0;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Menu Screen -->
+        <div id="menu">
+            <h1>TETRIS</h1>
+            <button class="menu-button" id="levelsBtn">LEVELS</button>
+            <button class="menu-button" id="exitBtn">EXIT</button>
+        </div>
+
+        <!-- Level Select Screen -->
+        <div id="levelSelect" class="hidden">
+            <h2>SELECT LEVEL</h2>
+            <div id="levelGrid"></div>
+            <button id="backButton">BACK TO MENU</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game" class="hidden">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+    </div>
+
+    <script src="tetris.js"></script>
+</body>
+</html>
